@@ -64,6 +64,27 @@ Use the bundled helper following [run-tracking instructions](references/run-trac
 - Keep document boundaries sharp. Put navigation and synthesis in `index.md`, stable structural maps in `maps/`, and focused mechanisms or chains in `topics/`.
 - Keep documents connected. Whenever a document is added, renamed, reordered, or materially updated, update the index, related links, reading order, and future-work backlog.
 - Put source file and line references near the logic or flow step they support, not only in a detached appendix.
+- Treat explanation depth and readability as separate requirements. A directory inventory, call chain, diagram, source citation, or responsibility list is not a sufficient explanation of a central mechanism.
+- Define unfamiliar terms before using them to explain another mechanism. At first use, give the plain-language meaning, the problem it addresses, its owner/location, and its relationship to the current flow; expand acronyms and distinguish overloaded terms.
+
+## Mechanism Explanation Rules
+
+Apply these rules to central mechanisms in topics and design lessons. Read [mechanism explanation guidance](references/mechanism-explanations.md) before drafting or revising them.
+
+Explain each important mechanism far enough that a reader can predict a representative execution without opening the source:
+
+1. Establish the trigger and prerequisites: which request, iteration, event, configuration, or recovery path reaches this mechanism.
+2. Identify concrete inputs and their owners: relevant types, fields, keys, collections, lifetimes, and where values came from. Distinguish original data, working copies, persistent state, and emitted output.
+3. Follow the actual sequence of decisions and mutations. Explain what each important method does to the data, when the change becomes visible, and who consumes it next. Function names alone do not supply this explanation.
+4. Walk through a small example with explicit before/after data or a timeline. Show one normal path and a consequential alternative such as disabled configuration, pending work, failure, duplicate identity, or resume. Mark invented values as illustrative.
+5. State the exact guarantee and its limits. Name the key and scope of deduplication, unit of ordering, precedence of overrides, moment of commit, or boundary of recovery when relevant. Do not promote a local mechanism into a global guarantee.
+6. Explain the design choice from the project's visible constraints, then its costs. Distinguish source facts, deductions, examples, and external unknowns without cluttering every sentence.
+
+Keep the result readable: introduce concepts before internals; connect steps with a short narrative; use a table for parallel cases and a diagram for timing or ownership. Include only the state and branches needed to explain the mechanism. Avoid giant tables, code dumps, fixed word counts, and repeated checklist layouts.
+
+Keep one canonical detailed explanation. An overview may summarize it and link there, but the target must actually contain the walkthrough. Avoid circular links in which every page delegates the explanation elsewhere.
+
+When follow-up questions expose an undefined term or compressed design point, revise its first-use explanation and inspect other central mechanisms for the same omission. One glossary entry or one expanded paragraph is not a repository-wide depth improvement.
 
 ## Analysis Workflow
 
@@ -79,11 +100,11 @@ Use the bundled helper following [run-tracking instructions](references/run-trac
    - Execution flows: important startup, request, event, task, render, sync, or persistence chains.
    - State/data flow: state ownership, caches, persistence, events, concurrency, lifecycle, and invalidation.
    - Integration points: external services, protocols, storage, telemetry, auth, feature flags, and unresolved external dependencies.
-7. Trace the user's requested focus topics through source-backed call chains and data movement.
+7. Trace the user's requested focus topics through source-backed call chains and data movement. For each central mechanism, collect the trigger, data changes, branch conditions, concrete example, and failure/reentry behavior required by the Mechanism Explanation Rules.
 8. Identify designs worth learning when the inspected source supports a concrete problem–mechanism explanation; apply the Design Lessons Rules below.
 9. Update the canonical index and relevant map/topic documents, including design lessons only where useful.
 10. Update cross-document links, reading order, coverage matrix, source baseline notes, unresolved assumptions, and future-work backlog.
-11. Perform a final consistency review across all affected documents.
+11. Perform a final consistency review across all affected documents, including the reader simulation check below. Check explanation quality as well as links and snapshots.
 12. Finalize the run-tracking record and report the knowledge-base state.
 
 Prioritize the user's focus and representative cross-module paths. Stop expanding a supporting branch once its contract, owner, handoff, and effect on the main flow are clear. Mark uninspected areas and unavailable external implementations explicitly; do not recursively study every dependency or claim complete coverage from a directory inventory.
@@ -185,9 +206,11 @@ Prefer a `值得学习的设计与解决的问题` section in the relevant map o
 For each selected design, explain:
 
 1. **问题与约束**：项目实际面对的场景、限制或复杂度；缺少这层机制时会出现什么问题。区分源码可见事实与反事实推断，不虚构历史故障或作者动机。
-2. **设计与实现**：关键职责、接口、数据结构或协作流程如何解决问题，给出具体类/方法和附近的源码行号链接。
+2. **设计与实现**：沿真实输入解释关键职责、接口、数据结构和状态变化如何解决问题；说明触发条件、调用先后、读写位置、结果消费者，给出附近源码行号。不能只写“通过某接口实现解耦 / 去重 / 恢复 / 编排”。
 3. **收益与依据**：说明机制带来的实际效果或由源码推导的收益。没有测试、数据或历史证据时，不声称已验证的性能提升、故障减少或演进效果。
-4. **代价与适用边界**：引入的复杂度、维护成本或限制，什么条件下值得借鉴、什么情况下不适合照搬。
+4. **代价与适用边界**：引入的复杂度、维护成本或限制，什么条件下值得借鉴、什么情况下不适合照搬。至少展开一个会改变正常路径结果的条件，并解释此时保留、丢弃、重试或提交了什么。
+
+Include a worked example for each central design, here or in its directly linked canonical mechanism section. Show initial data/state, decisive operations, and resulting data/state; for asynchronous behavior, distinguish completion order from publication/commit order. Four short paragraphs labeled problem/mechanism/benefit/tradeoff are not sufficient by themselves.
 
 Keep each lesson proportional to the evidence. Do not force a fixed number of lessons, label ordinary code as an elegant design, or add generic pattern tutorials. If no suitable design is found in the inspected scope, omit the section and standalone file; this is not a coverage gap. When revisiting a lesson, recheck its evidence and revise or remove unsupported claims.
 
@@ -309,6 +332,8 @@ This skill does not:
 
 ## Final Review
 
+Perform a reader simulation check before the structural review. For each central mechanism, answer from the documentation alone: what input enters, which branch executes and why, what data changes, when it becomes visible, and what changes under one non-happy-path condition. If answering requires guessing from a method name, undefined term, source link, or generic claim, expand the canonical explanation. Record representative results in the run record; do not claim this semantic check was automated.
+
 Before finishing, review all affected study documents and check for:
 
 - Broken or stale links.
@@ -324,6 +349,10 @@ Before finishing, review all affected study documents and check for:
 - Module-focused claims accidentally presented as whole-repository conclusions.
 - Unresolved assumptions that need user-provided external paths.
 - Design lessons that lack a concrete problem, source-backed mechanism, benefit evidence, or tradeoffs; empty optional sections and duplicated lessons.
+- Undefined first-use terms or overloaded words whose meaning changes between chapters.
+- Central mechanisms with no before/after example, decision/mutation details, or explanation of failure, pending, or recovery behavior where relevant.
+- Summaries that still require the reader to ask what merge, deduplicate, rebuild, restore, serialize, or coordinate concretely does.
+- Diagrams whose ordering contradicts the code, including publication before state writeback or policy precedence confused with execution order.
 
 ## Completion Report
 

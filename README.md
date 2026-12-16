@@ -1,13 +1,14 @@
-# Code Study Skills
+# 源码学习与技术设计 Skills
 
-维护仓库级架构学习和单模块源码学习两个技能。
+本仓库维护三个技能，分别用于仓库级架构学习、单模块源码学习和技术方案写作。
 
 | 技能 | 用途 | 配套内容 |
 | --- | --- | --- |
-| [code-study-global](code-study-global/SKILL.md) | 持续维护仓库级架构知识库，按需总结值得学习的设计及其解决的问题，默认输出到 `docs/code-study-global/` | 运行记录脚本、使用参考、模板、测试、安装脚本 |
+| [code-study-global](code-study-global/SKILL.md) | 持续维护仓库级架构知识库，按需总结值得学习的设计及其解决的问题，默认输出到 `docs/code-study-global/` | [机制解释指南](code-study-global/references/mechanism-explanations.md)、运行记录脚本与参考、模板、测试、安装脚本 |
 | [code-study-module](code-study-module/SKILL.md) | 围绕指定模块或链路生成有源码引用的学习文档 | 状态溯源参考、行为评估用例和源码样例 |
+| [technical-design](technical-design/SKILL.md) | 根据需求和现有代码撰写、修改或评审技术方案，说明实现流程、职责边界和改动范围 | [写作示例](technical-design/references/writing-patterns.md)、[Codex 界面配置](technical-design/agents/openai.yaml) |
 
-两个技能均保持显式触发：在请求中指定 `code-study-global` 或 `code-study-module`。
+两个源码学习技能需要在请求中明确指定 `code-study-global` 或 `code-study-module`。撰写或评审技术方案时，可以直接描述任务，也可以显式指定 `$technical-design`。
 
 ## 安装与维护
 

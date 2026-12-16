@@ -1,0 +1,4 @@
+interface:
+  display_name: "技术方案"
+  short_description: "撰写和改进易读、可实施的技术方案，核实新增与复用，讲清关键机制和职责边界"
+  default_prompt: "使用 $technical-design，根据需求和当前实现撰写或改进方案：先讲清处理过程，再说明关键调用、触发条件、职责边界与本次变化。"
